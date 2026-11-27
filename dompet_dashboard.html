@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dompet Digital</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #f4f7fb;
+            color: #172033;
+            font-family: Inter, Segoe UI, Arial, sans-serif
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh
+        }
+
+        .side {
+            width: 235px;
+            background: #111c35;
+            color: #fff;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 800;
+            margin: 5px 10px 35px
+        }
+
+        .brand span {
+            color: #69d6b0
+        }
+
+        .nav {
+            display: grid;
+            gap: 8px
+        }
+
+        .nav div {
+            padding: 13px 14px;
+            border-radius: 12px;
+            color: #bdc8dc
+        }
+
+        .nav .active {
+            background: #263657;
+            color: #fff
+        }
+
+        .side-note {
+            margin-top: auto;
+            color: #9caec8;
+            font-size: 12px;
+            line-height: 1.6;
+            padding: 12px
+        }
+
+        .main {
+            flex: 1;
+            padding: 30px;
+            max-width: 1500px;
+            margin: auto;
+            width: 100%
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 24px
+        }
+
+        .top h1 {
+            margin: 0;
+            font-size: 26px
+        }
+
+        .top p {
+            color: #718096;
+            margin: 6px 0
+        }
+
+        .month {
+            background: white;
+            border: 1px solid #e3e9f2;
+            padding: 10px 14px;
+            border-radius: 12px;
+            color: #46546b
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e9edf4;
+            border-radius: 17px;
+            padding: 20px;
+            box-shadow: 0 4px 16px #15233a06
+        }
+
+        .label {
+            color: #718096;
+            font-size: 13px
+        }
+
+        .amount {
+            font-size: 24px;
+            font-weight: 750;
+            margin: 12px 0 5px
+        }
+
+        .small {
+            font-size: 12px;
+            color: #8794a7
+        }
+
+        .green {
+            color: #17a673
+        }
+
+        .red {
+            color: #e15b65
+        }
+
+        .blue {
+            color: #4778db
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1.55fr 1fr;
+            gap: 16px;
+            margin-top: 18px
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px
+        }
+
+        .section-title h2 {
+            font-size: 17px;
+            margin: 0
+        }
+
+        .chart-wrap {
+            height: 270px;
+            position: relative
+        }
+
+        .chart-wrap canvas {
+            width: 100%;
+            height: 100%
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px
+        }
+
+        .form-grid input,
+        .form-grid select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #dce3ed;
+            border-radius: 10px;
+            background: #fff;
+            font: inherit
+        }
+
+        .form-grid .wide {
+            grid-column: 1/-1
+        }
+
+        .btn {
+            background: #162b4d;
+            color: white;
+            border: 0;
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-weight: 650;
+            cursor: pointer
+        }
+
+        .btn:hover {
+            background: #24436f
+        }
+
+        .btn.light {
+            background: #edf3fa;
+            color: #24344d
+        }
+
+        .list {
+            display: grid;
+            gap: 11px
+        }
+
+        .transaction {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 11px 0;
+            border-bottom: 1px solid #edf1f6
+        }
+
+        .transaction:last-child {
+            border: 0
+        }
+
+        .txleft {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+
+        .iconbox {
+            width: 40px;
+            height: 40px;
+            background: #eef4fb;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 18px
+        }
+
+        .txname {
+            font-weight: 650;
+            font-size: 14px
+        }
+
+        .txmeta {
+            font-size: 12px;
+            color: #8390a3;
+            margin-top: 4px
+        }
+
+        .txamount {
+            font-weight: 700
+        }
+
+        .empty {
+            text-align: center;
+            padding: 26px;
+            color: #8794a7
+        }
+
+        .category-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin: 12px 0 7px
+        }
+
+        .bar {
+            height: 7px;
+            background: #edf1f6;
+            border-radius: 8px;
+            overflow: hidden
+        }
+
+        .bar span {
+            display: block;
+            height: 100%;
+            background: #70b9a5;
+            border-radius: 8px
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+        .foot {
+            font-size: 12px;
+            color: #8794a7;
+            margin: 22px 0
+        }
+
+        .filter {
+            border: 1px solid #e3e9f2;
+            border-radius: 10px;
+            padding: 8px;
+            background: #fff
+        }
+
+        @media(max-width:1050px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .content {
+                grid-template-columns: 1fr
+            }
+
+            .side {
+                width: 190px
+            }
+        }
+
+        @media(max-width:650px) {
+            .layout {
+                display: block
+            }
+
+            .side {
+                width: 100%;
+                padding: 14px;
+                display: block
+            }
+
+            .brand {
+                margin: 6px 10px 15px
+            }
+
+            .nav {
+                grid-template-columns: repeat(3, 1fr)
+            }
+
+            .nav div {
+                text-align: center;
+                padding: 9px;
+                font-size: 13px
+            }
+
+            .side-note {
+                display: none
+            }
+
+            .main {
+                padding: 18px
+            }
+
+            .top {
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            .cards {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .amount {
+                font-size: 19px
+            }
+
+            .card {
+                padding: 15px
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr
+            }
+
+            .form-grid .wide {
+                grid-column: auto
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="side">
+            <div class="brand">◈ dompet<span>.</span></div>
+            <div class="nav">
+                <div class="active">▦ &nbsp; Dashboard</div>
+                <div>↕ &nbsp; Transaksi</div>
+                <div>◎ &nbsp; Anggaran</div>
+            </div>
+            <div class="side-note">Catat setiap rupiah.<br>Bangun kebiasaan keuangan yang lebih baik.</div>
+        </aside>
+        <main class="main">
+            <div class="top">
+                <div>
+                    <h1>Dompet Digital</h1>
+                    <p>Ringkasan kondisi keuanganmu.</p>
+                </div>
+                <div class="actions"><input class="month" id="month" type="month"></div>
+            </div>
+            <div class="cards">
+                <div class="card">
+                    <div class="label">Saldo bersih bulan ini</div>
+                    <div class="amount blue" id="balance">Rp0</div>
+                    <div class="small">Pemasukan dikurangi pengeluaran</div>
+                </div>
+                <div class="card">
+                    <div class="label">Total pemasukan</div>
+                    <div class="amount green" id="income">Rp0</div>
+                    <div class="small">Uang yang masuk</div>
+                </div>
+                <div class="card">
+                    <div class="label">Total pengeluaran</div>
+                    <div class="amount red" id="expense">Rp0</div>
+                    <div class="small">Uang yang keluar</div>
+                </div>
+                <div class="card">
+                    <div class="label">Tingkat menabung</div>
+                    <div class="amount" id="savingRate">0%</div>
+                    <div class="small">Pemasukan yang tersisa</div>
+                </div>
+            </div>
+            <div class="content">
+                <section class="card">
+                    <div class="section-title">
+                        <h2>Arus uang</h2><span class="small">6 bulan terakhir</span>
+                    </div>
+                    <div class="chart-wrap"><canvas id="chart"></canvas></div>
+                </section>
+                <section class="card">
+                    <div class="section-title">
+                        <h2>Tambah transaksi</h2>
+                    </div>
+                    <form id="form" class="form-grid"><input id="desc" placeholder="Nama transaksi" required><input
+                            id="amountInput" type="number" min="1" placeholder="Nominal (Rp)" required><select
+                            id="type">
+                            <option value="income">Pemasukan</option>
+                            <option value="expense">Pengeluaran</option>
+                        </select><select id="category">
+                            <option>Gaji / Upah</option>
+                            <option>Uang kuliah</option>
+                            <option>Makan</option>
+                            <option>Transportasi</option>
+                            <option>Belanja</option>
+                            <option>Tagihan</option>
+                            <option>Tabungan</option>
+                            <option>Hiburan</option>
+                            <option>Lainnya</option>
+                        </select><input id="date" type="date" required class="wide"><button class="btn wide">+ Simpan
+                            transaksi</button></form>
+                </section>
+            </div>
+            <div class="content">
+                <section class="card">
+                    <div class="section-title">
+                        <h2>Transaksi terbaru</h2><select id="filter" class="filter">
+                            <option value="all">Semua</option>
+                            <option value="income">Pemasukan</option>
+                            <option value="expense">Pengeluaran</option>
+                        </select>
+                    </div>
+                    <div id="transactions" class="list"></div>
+                </section>
+                <section class="card">
+                    <div class="section-title">
+                        <h2>Pengeluaran per kategori</h2>
+                    </div>
+                    <div id="categories"></div>
+                </section>
+            </div>
+            <div class="foot">Data disimpan di browser/perangkat ini (localStorage). Ekspor atau backup data belum
+                tersedia.</div>
+        </main>
+    </div>
+    <script>
+        const $ = id => document.getElementById(id); const fmt = n => 'Rp' + Number(n).toLocaleString('id-ID'); let transactions = JSON.parse(localStorage.getItem('dompet_tx') || '[]');
+        const now = new Date(); $('month').value = now.toISOString().slice(0, 7); $('date').value = now.toISOString().slice(0, 10);
+        function selectedMonth() { return $('month').value }
+        function save() { localStorage.setItem('dompet_tx', JSON.stringify(transactions)); render() }
+        function render() {
+            let m = selectedMonth(), items = transactions.filter(t => t.date.slice(0, 7) === m), inc = items.filter(t => t.type === 'income').reduce((a, t) => a + t.amount, 0), exp = items.filter(t => t.type === 'expense').reduce((a, t) => a + t.amount, 0); $('income').textContent = fmt(inc); $('expense').textContent = fmt(exp); $('balance').textContent = fmt(inc - exp); $('savingRate').textContent = inc ? Math.round((inc - exp) / inc * 100) + '%' : '0%';
+            let filtered = items.filter(t => $('filter').value === 'all' || t.type === $('filter').value).sort((a, b) => b.date.localeCompare(a.date)); $('transactions').innerHTML = filtered.length ? filtered.map(t => `<div class="transaction"><div class="txleft"><div class="iconbox">${t.type === 'income' ? '↙' : '↗'}</div><div><div class="txname">${escapeHtml(t.desc)}</div><div class="txmeta">${escapeHtml(t.category)} · ${t.date}</div></div></div><div class="txamount ${t.type === 'income' ? 'green' : 'red'}">${t.type === 'income' ? '+' : '−'}${fmt(t.amount)}</div><button class="btn light" onclick="del('${t.id}')" title="Hapus" style="padding:6px 9px;margin-left:8px">×</button></div>`).join('') : '<div class="empty">Belum ada transaksi di bulan ini.</div>';
+            let sums = {}; items.filter(t => t.type === 'expense').forEach(t => sums[t.category] = (sums[t.category] || 0) + t.amount); let entries = Object.entries(sums).sort((a, b) => b[1] - a[1]); $('categories').innerHTML = entries.length ? entries.map(([c, v]) => `<div class="category-row"><span>${escapeHtml(c)}</span><b>${fmt(v)}</b></div><div class="bar"><span style="width:${exp ? Math.max(4, v / exp * 100) : 0}%"></span></div>`).join('') : '<div class="empty">Belum ada pengeluaran.</div>'; drawChart();
+        }
+        function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) }
+        function del(id) { transactions = transactions.filter(t => t.id !== id); save() }
+        $('form').addEventListener('submit', e => { e.preventDefault(); transactions.push({ id: String(Date.now()), desc: $('desc').value.trim(), amount: Number($('amountInput').value), type: $('type').value, category: $('category').value, date: $('date').value }); $('form').reset(); $('date').value = now.toISOString().slice(0, 10); save() }); $('month').addEventListener('change', render); $('filter').addEventListener('change', render);
+        function drawChart() { let canvas = $('chart'), ctx = canvas.getContext('2d'), rect = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; canvas.width = rect.width * dpr; canvas.height = rect.height * dpr; ctx.scale(dpr, dpr); let w = rect.width, h = rect.height, pad = 35; let months = []; let base = new Date(selectedMonth() + '-01T12:00:00'); for (let i = 5; i >= 0; i--) { let d = new Date(base); d.setMonth(d.getMonth() - i); months.push(d.toISOString().slice(0, 7)) } let inc = months.map(m => transactions.filter(t => t.date.startsWith(m) && t.type === 'income').reduce((s, t) => s + t.amount, 0)), exp = months.map(m => transactions.filter(t => t.date.startsWith(m) && t.type === 'expense').reduce((s, t) => s + t.amount, 0)), max = Math.max(1, ...inc, ...exp); ctx.clearRect(0, 0, w, h); ctx.font = '11px Segoe UI'; ctx.fillStyle = '#8794a7'; for (let i = 0; i < 4; i++) { let y = pad + (h - pad * 1.6) * i / 3; ctx.strokeStyle = '#edf1f6'; ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(w - 10, y); ctx.stroke() } let bw = Math.min(18, (w - pad - 20) / months.length / 3); months.forEach((m, i) => { let x = pad + ((w - pad - 20) / months.length) * (i + .5); let avail = h - pad * 1.6; ctx.fillStyle = '#70b9a5'; ctx.fillRect(x - bw - 2, h - pad - (inc[i] / max * avail), bw, inc[i] / max * avail); ctx.fillStyle = '#e28a92'; ctx.fillRect(x + 2, h - pad - (exp[i] / max * avail), bw, exp[i] / max * avail); ctx.fillStyle = '#8794a7'; ctx.textAlign = 'center'; ctx.fillText(m.slice(5), x, h - 8) }); ctx.fillStyle = '#70b9a5'; ctx.fillRect(pad, 8, 9, 9); ctx.fillStyle = '#718096'; ctx.fillText('Masuk', pad + 26, 17); ctx.fillStyle = '#e28a92'; ctx.fillRect(pad + 70, 8, 9, 9); ctx.fillStyle = '#718096'; ctx.fillText('Keluar', pad + 96, 17) } window.addEventListener('resize', drawChart); render();
+    </script>
+</body>
+
+</html>
